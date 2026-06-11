@@ -1,0 +1,407 @@
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --clr-bg: #060612;
+    --clr-first:   #7B2FBE;
+    --clr-second:  #BE2F7B;
+    --clr-third:   #2FBE7B;
+    --clr-fourth:  #2F7BBE;
+    --clr-first-glow:   rgba(123, 47, 190, 0.85);
+    --clr-second-glow:  rgba(190, 47, 123, 0.85);
+    --clr-third-glow:   rgba(47, 190, 123, 0.85);
+    --clr-fourth-glow:  rgba(47, 123, 190, 0.85);
+    --clr-accent: #00f5ff;
+    --clr-gold:   #ffd700;
+    --font-game: 'Orbitron', monospace;
+    --font-ui:   'Rajdhani', sans-serif;
+}
+
+/* ===== BODY & BACKGROUND ===== */
+body {
+    background-color: var(--clr-bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,245,255,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 50% 110%, rgba(123,47,190,0.1) 0%, transparent 70%);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* ===== SCANLINE EFFECT ===== */
+.scanlines {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.07) 2px,
+        rgba(0,0,0,0.07) 4px
+    );
+}
+
+/* ===== BACKGROUND PARTICLES ===== */
+.bg-particles {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-particle linear infinite;
+}
+@keyframes float-particle {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* ===== GAME CONTAINER ===== */
+.game-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(10px, 2vh, 18px);
+    padding: clamp(12px, 3vh, 24px) 16px;
+    width: 100%;
+    max-width: 620px;
+    margin: auto;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+#main {
+    font-family: var(--font-game);
+    font-weight: 900;
+    font-size: clamp(24px, 5vw, 42px);
+    color: #fff;
+    letter-spacing: 4px;
+    text-shadow:
+        0 0 10px var(--clr-accent),
+        0 0 30px var(--clr-accent),
+        0 0 60px rgba(0,245,255,0.4);
+    text-align: center;
+    animation: title-pulse 3s ease-in-out infinite;
+}
+@keyframes title-pulse {
+    0%, 100% { text-shadow: 0 0 10px var(--clr-accent), 0 0 30px var(--clr-accent), 0 0 60px rgba(0,245,255,0.4); }
+    50%       { text-shadow: 0 0 20px var(--clr-accent), 0 0 50px var(--clr-accent), 0 0 90px rgba(0,245,255,0.6); }
+}
+
+.highscore-box, .score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,245,255,0.2);
+    border-radius: 12px;
+    padding: clamp(5px, 1.5vw, 8px) clamp(10px, 3vw, 18px);
+    min-width: clamp(54px, 12vw, 72px);
+    flex-shrink: 0;
+    backdrop-filter: blur(4px);
+}
+.hs-label {
+    font-family: var(--font-game);
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--clr-accent);
+    opacity: 0.8;
+}
+.hs-value {
+    font-family: var(--font-game);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--clr-gold);
+    text-shadow: 0 0 10px rgba(255,215,0,0.6);
+    line-height: 1.1;
+}
+
+/* ===== STATUS RING ===== */
+.status-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.status-ring {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,245,255,0.25);
+    border-radius: 50px;
+    padding: clamp(7px, 1.5vw, 10px) clamp(14px, 4vw, 32px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(0,245,255,0.08), inset 0 0 20px rgba(0,245,255,0.04);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+    max-width: 520px;
+}
+#level {
+    font-family: var(--font-game);
+    font-size: clamp(9px, 2.8vw, 16px);
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(0,245,255,0.5);
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+/* Pulsing ring when game is active */
+.status-ring.active {
+    border-color: var(--clr-accent);
+    box-shadow: 0 0 30px rgba(0,245,255,0.3), inset 0 0 30px rgba(0,245,255,0.06);
+    animation: ring-pulse 1.5s ease-in-out infinite;
+}
+@keyframes ring-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,245,255,0.2), inset 0 0 20px rgba(0,245,255,0.04); }
+    50%       { box-shadow: 0 0 40px rgba(0,245,255,0.5), inset 0 0 40px rgba(0,245,255,0.1); }
+}
+.status-ring.gameover {
+    border-color: #ff2244;
+    box-shadow: 0 0 40px rgba(255,34,68,0.6), inset 0 0 30px rgba(255,34,68,0.1);
+    animation: none;
+}
+
+/* ===== MAIN GAME BOARD ===== */
+#main-box {
+    position: relative;
+    width: min(90vmin, 560px);
+    height: min(90vmin, 560px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: clamp(8px, 1.5vmin, 16px);
+    padding: clamp(8px, 1.5vmin, 16px);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.02);
+    border: 2px solid rgba(255,255,255,0.06);
+    box-shadow:
+        0 0 60px rgba(0,0,0,0.8),
+        inset 0 0 60px rgba(0,0,0,0.5);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    border-radius: 50% 20% 50% 20%;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.12s ease,
+        filter 0.12s ease,
+        box-shadow 0.12s ease;
+    border: none;
+    outline: none;
+}
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+    border-radius: inherit;
+    pointer-events: none;
+}
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: background 0.1s;
+}
+.btn:hover {
+    transform: scale(1.04);
+    filter: brightness(1.25);
+}
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* Individual button shapes (pie-like quadrants) */
+.first  { border-radius: 100% 0 20% 0;   }
+.second { border-radius: 0 100% 0 20%;   }
+.third  { border-radius: 0 20% 100% 0;   }
+.fourth { border-radius: 20% 0 0 100%;   }
+
+/* Colors with neon glow */
+.first {
+    background: radial-gradient(circle at 35% 35%, #a855f7, var(--clr-first));
+    box-shadow: 0 0 20px var(--clr-first-glow), inset 0 0 20px rgba(0,0,0,0.3);
+}
+.second {
+    background: radial-gradient(circle at 65% 35%, #f472b6, var(--clr-second));
+    box-shadow: 0 0 20px var(--clr-second-glow), inset 0 0 20px rgba(0,0,0,0.3);
+}
+.third {
+    background: radial-gradient(circle at 35% 65%, #34d399, var(--clr-third));
+    box-shadow: 0 0 20px var(--clr-third-glow), inset 0 0 20px rgba(0,0,0,0.3);
+}
+.fourth {
+    background: radial-gradient(circle at 65% 65%, #60a5fa, var(--clr-fourth));
+    box-shadow: 0 0 20px var(--clr-fourth-glow), inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* ===== FLASH EFFECTS ===== */
+/* Simon's flash (game sequence) */
+.flash-game::after {
+    background: rgba(255,255,255,0.7) !important;
+}
+.flash-game {
+    filter: brightness(2.2) saturate(1.5) !important;
+    box-shadow: 0 0 60px currentColor, 0 0 100px currentColor !important;
+    transform: scale(1.06) !important;
+}
+/* User click flash */
+.flash-user::after {
+    background: rgba(255,255,255,0.4) !important;
+}
+.flash-user {
+    filter: brightness(1.8) !important;
+    transform: scale(0.94) !important;
+}
+
+/* ===== CENTER LOGO ===== */
+.center-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(44px, 14vmin, 80px);
+    height: clamp(44px, 14vmin, 80px);
+    border-radius: 50%;
+    background: var(--clr-bg);
+    border: 3px solid rgba(0,245,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow:
+        0 0 20px rgba(0,245,255,0.2),
+        inset 0 0 20px rgba(0,0,0,0.8);
+}
+.center-logo span {
+    font-family: var(--font-game);
+    font-size: clamp(14px, 5vmin, 28px);
+    font-weight: 900;
+    color: var(--clr-accent);
+    text-shadow: 0 0 15px var(--clr-accent);
+}
+
+/* ===== HINT TEXT ===== */
+.hint {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* ===== GAME OVER STATE ===== */
+body.gameover-flash {
+    animation: screen-shake 0.4s ease;
+}
+@keyframes screen-shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    40%      { transform: translateX(8px); }
+    60%      { transform: translateX(-6px); }
+    80%      { transform: translateX(6px); }
+}
+
+body.gameover-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(255,0,60,0.15);
+    z-index: 50;
+    pointer-events: none;
+    animation: go-flash 0.5s ease forwards;
+}
+@keyframes go-flash {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ===== LEVEL UP CELEBRATION ===== */
+@keyframes level-burst {
+    0%   { box-shadow: 0 0 0 0 rgba(0,245,255,0.6); }
+    70%  { box-shadow: 0 0 0 40px rgba(0,245,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,245,255,0); }
+}
+.level-up-animate {
+    animation: level-burst 0.6s ease-out;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablets & small laptops */
+@media (max-width: 640px) {
+    .header {
+        gap: 6px;
+    }
+    .hs-value {
+        font-size: 18px;
+    }
+    .hint {
+        font-size: 10px;
+        padding: 0 8px;
+    }
+}
+
+/* Phones (portrait) */
+@media (max-width: 420px) {
+    .game-container {
+        gap: 8px;
+        padding: 10px 8px;
+    }
+    .hs-value {
+        font-size: 15px;
+    }
+    .hs-label {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+    .status-ring {
+        padding: 6px 12px;
+    }
+}
+
+/* Very small / landscape phones */
+@media (max-height: 500px) {
+    .game-container {
+        gap: 6px;
+        padding: 6px 12px;
+    }
+    .hint {
+        display: none;
+    }
+}

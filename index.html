@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Says — Neon Edition</title>
+    <meta name="description" content="Simon Says Neon Edition — a stunning memory game with lights, sounds, and style.">
+    <link rel="stylesheet" href="simon.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Scanline overlay -->
+    <div class="scanlines"></div>
+
+    <div class="game-container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="highscore-box" id="highscore-box">
+                <span class="hs-label">BEST</span>
+                <span class="hs-value" id="highscore-display">0</span>
+            </div>
+            <h1 id="main">SIMON SAYS</h1>
+            <div class="score-box" id="score-box">
+                <span class="hs-label">SCORE</span>
+                <span class="hs-value" id="score-display">0</span>
+            </div>
+        </div>
+
+        <!-- Status display -->
+        <div class="status-container">
+            <div class="status-ring" id="status-ring">
+                <h2 id="level">PRESS ANY KEY TO START</h2>
+            </div>
+        </div>
+
+        <!-- Game board -->
+        <div id="main-box">
+            <div class="btn first"  id="first"></div>
+            <div class="btn second" id="second"></div>
+            <div class="btn third"  id="third"></div>
+            <div class="btn fourth" id="fourth"></div>
+            <!-- Center logo -->
+            <div class="center-logo">
+                <span>S</span>
+            </div>
+        </div>
+
+        <!-- Footer hint -->
+        <p class="hint" id="hint">— tap any key or click a button to begin —</p>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="sound-click"   src="assets/mixkit-winning-a-coin-video-game-2069.wav"   preload="auto"></audio>
+    <audio id="sound-level"   src="assets/mixkit-game-level-completed-2059.wav"        preload="auto"></audio>
+    <audio id="sound-gameover" src="assets/mixkit-player-losing-or-failing-2042.wav"  preload="auto"></audio>
+
+    <script src="simon.js"></script>
+</body>
+</html>
